@@ -92,17 +92,26 @@ input:focus,textarea:focus{border-color:var(--acc)}
   <div id="empty"></div>
 </div>
 <div class="pn" id="view" style="display:none"></div>
-<button id="fab">+ Event</button>
+<button id="fab">+ Shop</button>
+
+<div class="ov" id="sh"><div class="sheet">
+  <h2 id="sh-t"></h2>
+  <input id="sh-n" placeholder="Shop name (e.g. Season week 1)" autocomplete="off">
+  <input id="sh-c" placeholder="Currency name (e.g. Sigil)" autocomplete="off">
+  <div class="lbl">Color</div><div class="sw" id="sh-sw"></div>
+  <div class="lbl">Goals, one per line: name = amount</div>
+  <textarea id="sh-g" placeholder="Main reward = 400000&#10;Small reward = 150000"></textarea>
+  <button class="btn pri" id="sh-save">Save</button>
+  <button class="btn dng" id="sh-del">Delete shop</button>
+  <button class="btn" id="sh-cancel">Cancel</button>
+</div></div>
 
 <div class="ov" id="ev"><div class="sheet">
   <h2 id="ev-t"></h2>
   <input id="ev-n" placeholder="Event name" autocomplete="off">
-  <input id="ev-c" placeholder="Currency name (e.g. Sigil)" autocomplete="off">
   <div class="lbl">First day / last day</div>
   <div class="two"><input type="date" id="ev-s"><input type="date" id="ev-e"></div>
   <div class="lbl">Color</div><div class="sw" id="ev-sw"></div>
-  <div class="lbl">Goals, one per line: name = amount</div>
-  <textarea id="ev-g" placeholder="Main reward = 400000&#10;Small reward = 150000" autocapitalize="sentences"></textarea>
   <button class="btn pri" id="ev-save">Save</button>
   <button class="btn dng" id="ev-del">Delete event</button>
   <button class="btn" id="ev-cancel">Cancel</button>
