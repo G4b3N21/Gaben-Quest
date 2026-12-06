@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1218">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quest">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon.jpg">
+<link rel="icon" href="ikon.jpg">
+<title>Gaben Quest</title>
+<style>
+:root{--bg:#0f1218;--card:#181c25;--line:#262c38;--text:#e8ecf2;--dim:#8b93a3;--acc:#ff6b57;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) 0 calc(100px + env(safe-area-inset-bottom))}
+button{font-family:inherit;color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+h1{margin:0;font-size:1.3rem;letter-spacing:.5px}h1 span{color:var(--acc)}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--dim);font-size:1.15rem;flex:none}
+#banner{display:none;margin:8px 16px;padding:10px 12px;border:1px solid var(--acc);border-radius:10px;color:var(--acc);font-size:.9rem}
+.pn{padding:0 16px}
+input,textarea{font-family:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;width:100%;min-width:0;margin-bottom:8px}
+textarea{min-height:130px;resize:vertical;display:block;line-height:1.5}
+input:focus,textarea:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);font-size:.88rem}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#0f1218;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.dot.big{width:14px;height:14px}
+.ec{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:12px;margin-bottom:10px}
+.eh{display:flex;align-items:center;gap:8px}.eh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.02rem}
+.eh span{color:var(--dim);font-size:.8rem;white-space:nowrap}
+.ed{color:var(--dim);font-size:.78rem;margin:3px 0 8px}
+.bar{height:7px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.bl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--dim);margin-top:5px}
+#empty,.msg{text-align:center;color:var(--dim);margin:30px 0;font-size:.9rem}
+.evh{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.evt{flex:1;min-width:0}.evt b{display:block;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.evt small{color:var(--dim);font-size:.76rem}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:.74rem;color:var(--dim)}
+.sum b{display:block;font-size:1rem;color:var(--text);margin-top:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.gl{margin-bottom:12px}.gl:last-child{margin-bottom:0}
+.gl .gt{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin-bottom:6px}.gl .gt b{font-weight:600}
+.gn{font-size:.78rem;color:var(--dim);margin-top:5px;line-height:1.4}.gn.ok{color:#34d399}.gn.no{color:#f87171}
+.sec{font-size:.74rem;letter-spacing:1px;color:var(--dim);margin:16px 2px 8px;text-transform:uppercase}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.kc .kt{display:flex;align-items:center;gap:8px}.kc .kt b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kc .kt span{font-size:1.15rem;font-weight:800}
+.kb{display:flex;gap:6px;margin-top:10px}
+.kb button{flex:1;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:none;font-weight:700;font-size:.92rem}
+.sm{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--acc);font-size:.8rem;flex:none}.sm.d{color:#f87171}
+.dc{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:6px 8px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--dim);font-size:.72rem;line-height:1.35}
+.dc b{font-size:1rem;color:var(--text)}.dc.on{background:var(--acc);border-color:var(--acc);color:#0f1218}.dc.on b{color:#0f1218}.dc.td{border-color:var(--acc)}
+.cat{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:8px;padding:12px}.ch b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch small{color:var(--dim);font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:2px 7px}.ch em{font-style:normal;font-size:.8rem;color:var(--dim);white-space:nowrap}
+.row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-top:1px solid var(--line)}
+.bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--c);flex:none;display:flex;align-items:center;justify-content:center}
+.row.on .bx{background:var(--c)}.row.on .bx::after{content:"✓";color:#0f1218;font-size:.8rem;font-weight:800}
+.rn{flex:1;min-width:0}.row.on .rn{color:var(--dim);text-decoration:line-through}
+.row em{font-style:normal;font-weight:700;color:var(--acc);white-space:nowrap}.row.on em{color:var(--dim)}
+.btn{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:none;font-size:1rem;margin-top:8px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0f1218;font-weight:800}.btn.dng{color:#f87171}
+#fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));padding:15px 22px;border-radius:30px;border:none;background:var(--acc);color:#0f1218;font-size:1rem;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.6);z-index:20}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);align-items:flex-end;z-index:40}.ov.on{display:flex}
+#tp{z-index:50}
+.sheet{width:100%;max-height:94%;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 12px;font-size:1.1rem}
+.lbl{font-size:.75rem;color:var(--dim);margin:2px 0 5px 2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 14px}.sw i{width:30px;height:30px;border-radius:50%;border:2px solid transparent}.sw i.sel{border-color:#fff;transform:scale(1.15)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tg button{padding:11px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--dim);font-weight:700}.tg button.on{background:var(--acc);border-color:var(--acc);color:#0f1218}
+.hint{color:var(--dim);font-size:.76rem;line-height:1.4;margin:0 0 8px}
+.ti{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.ti .hm{flex:1;min-width:0}.ti b{display:block}.ti small{color:var(--dim);font-size:.76rem}
+#toast{display:none;position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));background:#242a36;border:1px solid var(--line);border-radius:14px;padding:12px 14px;align-items:center;justify-content:space-between;gap:12px;font-weight:600;z-index:100}
+#toast.on{display:flex}#toast button{background:none;border:none;color:var(--acc);font-size:1rem;font-weight:800}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>Gaben</span> Quest</h1>
+  <button class="ib" id="gear" aria-label="Settings">⚙</button>
+</header>
+<div id="banner"></div>
+
+<div class="pn" id="home">
+  <div class="chips" id="hv"><button class="chip" data-v="active">Active</button><button class="chip" data-v="archive">Archive</button></div>
+  <div id="elist"></div>
+  <div id="empty"></div>
+</div>
+<div class="pn" id="view" style="display:none"></div>
+<button id="fab">+ Event</button>
+
+<div class="ov" id="ev"><div class="sheet">
+  <h2 id="ev-t"></h2>
+  <input id="ev-n" placeholder="Event name" autocomplete="off">
+  <input id="ev-c" placeholder="Currency name (e.g. Sigil)" autocomplete="off">
+  <div class="lbl">First day / last day</div>
+  <div class="two"><input type="date" id="ev-s"><input type="date" id="ev-e"></div>
+  <div class="lbl">Color</div><div class="sw" id="ev-sw"></div>
+  <div class="lbl">Goals, one per line: name = amount</div>
+  <textarea id="ev-g" placeholder="Main reward = 400000&#10;Small reward = 150000" autocapitalize="sentences"></textarea>
+  <button class="btn pri" id="ev-save">Save</button>
+  <button class="btn dng" id="ev-del">Delete event</button>
+  <button class="btn" id="ev-cancel">Cancel</button>
+</div></div>
+
+<div class="ov" id="ct"><div class="sheet">
+  <h2 id="ct-t"></h2>
+  <input id="ct-n" placeholder="Sub-category name (e.g. Tower Chests)" autocomplete="off">
+  <div class="tg" id="ct-ty"><button data-t="daily">Daily (every day)</button><button data-t="once">Once (whole event)</button></div>
+  <div class="lbl">Color</div><div class="sw" id="ct-sw"></div>
+  <div class="lbl">Tasks, one per line: name = reward</div>
+  <textarea id="ct-r" placeholder="Open 5 = 5&#10;Open 10 = 70&#10;Open 14 = 120"></textarea>
+  <p class="hint">Edit, add or delete lines freely. Renaming keeps the ticks if the line stays in the same position.</p>
+  <button class="btn pri" id="ct-save">Save</button>
+  <button class="btn" id="ct-tpl">Save as template</button>
+  <button class="btn dng" id="ct-del">Delete sub-category</button>
+  <button class="btn" id="ct-cancel">Cancel</button>
+</div></div>
+
+<div class="ov" id="cn"><div class="sheet">
+  <h2 id="cn-t"></h2>
+  <input id="cn-n" placeholder="Counter name (e.g. Roads tasks)" autocomplete="off">
+  <div class="two"><input id="cn-c" inputmode="numeric" placeholder="Current" autocomplete="off"><input id="cn-g" inputmode="numeric" placeholder="Target (e.g. 270)" autocomplete="off"></div>
+  <button class="btn pri" id="cn-save">Save</button>
+  <button class="btn dng" id="cn-del">Delete counter</button>
+  <button class="btn" id="cn-cancel">Cancel</button>
+</div></div>
+
+<div class="ov" id="tp"><div class="sheet">
+  <h2>Add sub-category</h2>
+  <div id="tp-list"></div>
+  <button class="btn pri" id="tp-new">+ New empty sub-category</button>
+  <button class="btn" id="tp-close">Close</button>
+</div></div>
+
+<div class="ov" id="st"><div class="sheet">
+  <h2>Templates</h2>
+  <div id="st-tpl"></div>
+  <button class="btn" id="st-exp" style="margin-top:16px">Export backup</button>
+  <button class="btn" id="st-imp">Import backup</button>
+  <button class="btn" id="st-close">Close</button>
+</div></div>
+
+<div id="toast"><span id="tmsg"></span><button id="tundo">Undo</button></div>
+<input type="file" id="file" accept="application/json,.json" style="display:none">
+<script src="app.js"></script>
+</body>
+</html>
